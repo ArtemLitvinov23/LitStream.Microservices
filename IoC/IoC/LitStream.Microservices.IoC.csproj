@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="7.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\LitApp.Account.DAL\LitApp.Account.DAL.csproj" />
+    <ProjectReference Include="..\..\LitApp.Microservices.AccountApi\LitApp.Account.BLL\LitApp.Account.BLL.csproj" />
+    <ProjectReference Include="..\..\LitApp.Microservices.UserApi\User.API\User.API.csproj" />
+    <ProjectReference Include="..\..\RabbitMQ.Domain.Core\RabbitMQ.Domain.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="RabbitMQ.Bus">
+      <HintPath>..\..\RabbitMQ.Bus\obj\Debug\net7.0\RabbitMQ.Bus.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

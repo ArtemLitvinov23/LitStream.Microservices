@@ -1,0 +1,46 @@
+﻿using System.Net;
+using System.Text.Json;
+using User.API.Exceptions;
+
+namespace User.API.Middleware
+{
+    public class ErrorHandlerMiddleware
+    {
+        private readonly RequestDelegate _next;
+        private readonly ILogger _logger;
+        public ErrorHandlerMiddleware(
+            RequestDelegate next, 
+            ILogger logger)
+        {
+            _next = next;
+            _logger = logger;
+        }
+
+        public async Task Invoke(HttpContext context)
+        {
+            try
+            {
+                await _next(context);
+            }
+            catch (Exception error)
+            {
+                var response = context.Response;
+                switch(error)
+                {
+                    case ApiException:
+
+                        response.StatusCode = (int)HttpStatusCode.BadRequest;
+                        break;
+
+                    default:
+                        _logger.LogError(error, error.Message);
+                        response.StatusCode = (int)HttpStatusCode.InternalServerError;
+                        break;
+                }
+                var result = JsonSerializer.Serialize(new { message = error?.Message });
+                await response.WriteAsJsonAsync(result);
+            }
+        }
+    }
+
+}
